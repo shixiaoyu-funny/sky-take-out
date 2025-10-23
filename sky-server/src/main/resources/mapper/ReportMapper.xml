@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.sky.mapper.ReportMapper">
+    <!--    查询销量排名top10-->
+    <select id="getSalesTop10" resultType="java.util.Map">
+        select od.name as name, count(*) as number
+        from order_detail od
+                 left outer join orders o on od.order_id = o.id
+        where o.checkout_time between #{begin} and #{end}
+        group by od.name
+        order by count(*) desc
+        limit 10;
+    </select>
+    <!--    用户统计接口-->
+    <select id="userStatistics" resultType="com.sky.dto.UserCountDTO">
+        select date(create_time)                                      as date,
+               count(*)                                               as total_users,
+               sum(if(create_time between #{begin} and #{end}, 1, 0)) as new_users
+        from user
+        where create_time between #{begin} and #{end}
+        group by date(create_time);
+    </select>
+    <!--    营业额统计接口-->
+    <select id="turnoverStatistics" resultType="com.sky.dto.TurnoverDTO">
+        select date(order_time) date,
+               sum(amount)      total_amount
+        from orders
+        where order_time between #{begin} and #{end}
+        group by date(order_time);
+    </select>
+    <!--    订单统计接口-->
+    <select id="ordersStatistics" resultType="com.sky.dto.OrderReportDTO">
+        select date(order_time)                                 date,
+               sum(case when status not in (6, 7) then 1 else 0 end) order_count,
+               sum(case when status = 5 then 1 else 0 end)           valid_order_count
+        from orders
+        where order_time between #{begin} and #{end}
+        group by date(order_time);
+    </select>
+</mapper>

@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.sky.mapper.OrderMapper">
+    <!--    提交订单-->
+    <insert id="orderSubmit" useGeneratedKeys="true" keyProperty="id">
+        insert into orders (number, status, user_id, address_book_id, order_time, pay_method, pay_status, amount,
+                            remark, phone, address, user_name,
+                            consignee, cancel_reason, rejection_reason, estimated_delivery_time, pack_amount,
+                            tableware_number, tableware_status)
+        values (#{number}, 1, #{userId}, #{addressBookId}, now(), 1, 1, #{amount}, #{remark}, #{phone}, #{address},
+                (select name from user where id = #{userId}), #{consignee}, #{cancelReason}, #{rejectionReason},
+                date_add(now(), interval 1 hour), #{packAmount}, #{tablewareNumber}, #{tablewareStatus});
+    </insert>
+    <insert id="submitOrderDetail">
+        insert into order_detail (name, image, order_id, dish_id, setmeal_id, dish_flavor, number, amount)
+        values (#{name}, #{image}, #{orderId}, #{dishId}, #{setmealId}, #{dishFlavor}, #{number}, #{amount});
+    </insert>
+<!--    根据订单id查询订单提交信息-->
+    <select id="selectOrderById" resultType="com.sky.vo.OrderSubmitVO">
+        select id,number order_number,amount order_amount,order_time from orders where id=#{id};
+    </select>
+    <!--    查询订单详情-->
+    <select id="selectOrderDetail" resultMap="orderRes">
+        select o.*,
+               od.id          order_detail_id,
+               od.name        order_detail_name,
+               od.order_id    order_detail_orderId,
+               od.dish_id     order_detail_dishId,
+               od.setmeal_id  order_detail_setmealId,
+               od.dish_flavor order_detail_dishFlavor,
+               od.number      order_detail_number,
+               od.amount      order_detail_amount,
+               od.image       order_detail_image
+        from orders o
+                 left outer join order_detail od on o.id = od.order_id
+        where o.id = #{id};
+    </select>
+    <resultMap id="orderRes" type="com.sky.entity.Orders">
+        <id column="id" property="id"/>
+        <result column="number" property="number"/>
+        <result column="status" property="status"/>
+        <result column="user_id" property="userId"/>
+        <result column="address_book_id" property="addressBookId"/>
+        <result column="order_time" property="orderTime"/>
+        <result column="checkout_time" property="checkoutTime"/>
+        <result column="pay_method" property="payMethod"/>
+        <result column="pay_status" property="payStatus"/>
+        <result column="amount" property="amount"/>
+        <result column="remark" property="remark"/>
+        <result column="user_name" property="userName"/>
+        <result column="phone" property="phone"/>
+        <result column="address" property="address"/>
+        <result column="consignee" property="consignee"/>
+        <result column="cancel_reason" property="cancelReason"/>
+        <result column="rejection_reason" property="rejectionReason"/>
+        <result column="cancel_time" property="cancelTime"/>
+        <result column="estimated_delivery_time" property="estimatedDeliveryTime"/>
+        <result column="delivery_time" property="deliveryTime"/>
+        <result column="pack_amount" property="packAmount"/>
+        <result column="tableware_number" property="tablewareNumber"/>
+        <result column="tableware_status" property="tablewareStatus"/>
+        <collection property="orderDetailList" ofType="com.sky.entity.OrderDetail">
+            <id column="order_detail_id" property="id"/>
+            <result column="order_detail_name" property="name"/>
+            <result column="order_detail_orderId" property="orderId"/>
+            <result column="order_detail_dishId" property="dishId"/>
+            <result column="order_detail_setmealId" property="setmealId"/>
+            <result column="order_detail_dishFlavor" property="dishFlavor"/>
+            <result column="order_detail_number" property="number"/>
+            <result column="order_detail_amount" property="amount"/>
+            <result column="order_detail_image" property="image"/>
+        </collection>
+    </resultMap>
+    <!--    取消订单-->
+    <update id="cancelOrder">
+        update orders
+        <set>
+            <if test="cancelReason!=null and cancelReason!=''">
+                cancel_reason=#{cancelReason},
+            </if>
+            status=6,
+            cancel_time=now()
+        </set>
+        where id=#{id};
+    </update>
+    <!--    接单-->
+    <update id="acceptOrder">
+        update orders
+        set status=3
+        where id = #{id};
+    </update>
+    <!--    拒单-->
+    <update id="rejectOrder">
+        update orders
+        set status=6,
+            rejection_reason=#{rejectionReason}
+        where id = #{id};
+    </update>
+    <!--    完成订单-->
+    <update id="completeOrder">
+        update orders
+        set status=5,
+            delivery_time=now()
+        where id = #{id};
+    </update>
+    <!--    派送订单-->
+    <update id="deliveryOrder">
+        update orders
+        set status=4
+        where id = #{id};
+    </update>
+    <!--    订单搜索-->
+    <select id="pageSelectOrder" resultType="com.sky.entity.Orders">
+        select * from orders
+        <where>
+            <if test="number!=null and number!=''">
+                o.number=#{number}
+            </if>
+            <if test="phone!=null and phone!=''">
+                and phone=#{phone}
+            </if>
+            <if test="status!=null">
+                and status=#{status}
+            </if>
+            <if test="beginTime!=null and endTime!=null">
+                and order_time between #{beginTime} and #{endTime}
+            </if>
+        </where>
+        order by order_time desc
+    </select>
+    <!--    各个状态的订单数量统计-->
+    <select id="countOrdersOfVariousStatus" resultType="com.sky.vo.OrderStatisticsVO">
+        select sum(case when status = 2 then 1 else 0 end) as toBeConfirmed,
+               sum(case when status = 3 then 1 else 0 end) as confirmed,
+               sum(case when status = 4 then 1 else 0 end) as deliveryInProgress
+        from orders
+    </select>
+    <!--    微信支付-->
+    <update id="payment">
+        update orders
+        set pay_status=#{orderPaidStatus},
+            status=#{orderStatus},
+            pay_method=1,
+            checkout_time=now()
+        where number = #{orderNumber};
+    </update>
+<!--    更新订单-->
+    <update id="update" parameterType="com.sky.entity.Orders">
+        update orders
+        <set>
+            <if test="cancelReason != null and cancelReason!='' ">
+                cancel_reason=#{cancelReason},
+            </if>
+            <if test="rejectionReason != null and rejectionReason!='' ">
+                rejection_reason=#{rejectionReason},
+            </if>
+            <if test="cancelTime != null">
+                cancel_time=#{cancelTime},
+            </if>
+            <if test="payStatus != null">
+                pay_status=#{payStatus},
+            </if>
+            <if test="payMethod != null">
+                pay_method=#{payMethod},
+            </if>
+            <if test="checkoutTime != null">
+                checkout_time=#{checkoutTime},
+            </if>
+            <if test="status != null">
+                status = #{status},
+            </if>
+            <if test="deliveryTime != null">
+                delivery_time = #{deliveryTime}
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <!--    查询历史订单-->
+    <select id="selectHistoryOrders" resultType="com.sky.entity.Orders">
+        select * from orders
+        <where>
+            <if test="status!=null">
+                status=#{status}
+            </if>
+            <if test="userId!=null">
+                and user_id=#{userId}
+            </if>
+        </where>
+        order by order_time desc
+    </select>
+    <!--    分页查询时批量返回菜品详情数据-->
+    <select id="selectOrderDetailById" resultType="com.sky.entity.OrderDetail">
+        select * from order_detail
+        <where>
+            <if test="orderIds!=null and orderIds.size()>0">
+                order_id in
+                <foreach collection="orderIds" item="orderId" open="(" close=")" separator=",">
+                    #{orderId}
+                </foreach>
+            </if>
+            <if test="orderIds==null and orderIds.size()==0">
+                1=2
+            </if>
+        </where>
+    </select>
+<!--    处理派送中订单-->
+    <update id="processOrderInDelivery">
+        update orders set status=#{status} where status=4;
+    </update>
+</mapper>

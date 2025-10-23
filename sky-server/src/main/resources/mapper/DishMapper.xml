@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.sky.mapper.DishMapper">
+    <!--    新增菜品-->
+    <insert id="addDish" useGeneratedKeys="true" keyProperty="categoryId">
+        insert into dish (name, category_id, price, image, description, status, create_time, update_time, create_user,
+                          update_user)
+        VALUES (#{name}, #{categoryId}, #{price}, #{image}, #{description}, #{status}, now(), now(), #{createUser},
+                #{updateUser});
+    </insert>
+    <!--    新增菜品时的口味做法配置-->
+    <insert id="addDishFlavor" useGeneratedKeys="true" keyProperty="categoryId">
+        insert into dish_flavor (dish_id, name, value)
+        VALUES (#{dishId}, #{name}, #{value});
+    </insert>
+    <!--    分页查询菜品-->
+    <select id="getDishes" resultType="com.sky.entity.Dish">
+        select d.*,c.name category_name from dish d left outer join category c on d.category_id = c.id
+        <where>
+            <if test="categoryId!=null">
+                category_id=#{categoryId}
+            </if>
+            <if test="name!=null and name!=''">
+                and d.name like concat('%',#{name},'%')
+            </if>
+            <if test="status!=null">
+                and d.status=#{status}
+            </if>
+        </where>
+    </select>
+<!--    调整菜品售卖状态-->
+    <update id="updateStatus" useGeneratedKeys="true" keyProperty="categoryId">
+        update dish set status=#{status} where id=#{id};
+    </update>
+<!--    批量删除菜品-->
+    <delete id="deleteDishes">
+        delete from dish where id=#{id};
+    </delete>
+    <!--    根据id查询菜品-->
+    <select id="selectDishById" resultMap="dishResultType">
+        SELECT
+            d.*,
+            c.name AS category_name,
+            f.id AS flavor_id,
+            f.dish_id,
+            f.name AS flavor_name,
+            f.value
+        FROM dish d
+                 LEFT JOIN category c ON d.category_id = c.id
+                 LEFT JOIN dish_flavor f ON d.id = f.dish_id
+        WHERE d.id = #{id}
+    </select>
+<!--    根据分类id查询菜品-->
+    <select id="selectDishByCategory" resultMap="dishResultType">
+        SELECT
+            d.*,
+            c.name AS category_name,
+            f.id AS flavor_id,
+            f.dish_id,
+            f.name AS flavor_name,
+            f.value
+        FROM dish d
+                 LEFT JOIN category c ON d.category_id = c.id
+                 LEFT JOIN dish_flavor f ON d.id = f.dish_id
+        WHERE d.category_id = #{id}
+    </select>
+<!--    包含口味做法的查询结果集-->
+    <resultMap id="dishResultType" type="com.sky.entity.Dish">
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="category_id" property="categoryId"/>
+        <result column="category_name" property="categoryName"/>
+        <result column="price" property="price"/>
+        <result column="image" property="image"/>
+        <result column="description" property="description"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="create_user" property="createUser"/>
+        <result column="update_user" property="updateUser"/>
+        <collection property="flavors" ofType="com.sky.entity.DishFlavor">
+            <id column="flavor_id" property="id"/>
+            <result column="dish_id" property="dishId"/>
+            <result column="flavor_name" property="name"/>
+            <result column="value" property="value"/>
+        </collection>
+    </resultMap>
+<!--    修改菜品-->
+    <update id="updateDish" useGeneratedKeys="true" keyProperty="categoryId">
+        update dish
+        <set>
+            <if test="name!=null and name!=''">
+                name=#{name},
+            </if>
+            <if test="categoryId!=null">
+                category_id= #{categoryId},
+            </if>
+            <if test="price!=null">
+                price= #{price},
+            </if>
+            <if test="image!=null and image!=''">
+                image=#{image},
+            </if>
+            <if test="description!=null and description!=''">
+                description=#{description},
+            </if>
+            <if test="status!=null">
+                status= #{status},
+            </if>
+            <if test="updateUser!=null">
+                update_user= #{updateUser},
+            </if>
+        </set>
+        where id=#{id}
+    </update>
+</mapper>

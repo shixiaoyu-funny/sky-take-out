@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.sky.mapper.ShoppingCartMapper">
+    <!--    插入商品-->
+    <insert id="addShoppingCart">
+        insert into shopping_cart (name, image, user_id, dish_id, setmeal_id, dish_flavor, number, amount, create_time)
+        values ((select dish.name from dish where dish.id = #{dishId}),
+                (select dish.image from dish where dish.id = #{dishId}),
+                #{userId},
+                #{dishId},
+                #{setmealId},
+                #{dishFlavor},
+                1,
+                (select dish.price from dish where dish.id = #{dishId}),
+                now())
+        on duplicate key update number=number + 1
+    </insert>
+    <!--    查询购物车-->
+    <select id="selectShoppingCarts" resultType="com.sky.entity.ShoppingCart">
+        select *
+        from shopping_cart
+        where user_id = #{userId};
+    </select>
+    <!--    获取指定购物车卡片信息-->
+    <select id="getTargetShoppingCart" resultType="com.sky.entity.ShoppingCart">
+        select * from shopping_cart
+        <where>
+            <if test="dishId!=null">
+                dish_id=#{dishId}
+            </if>
+            <if test="setmealId!=null">
+                setmeal_id=#{setmealId}
+            </if>
+            and user_id=#{userId}
+        </where>
+    </select>
+    <!--    删除卡片-->
+    <delete id="deleteShoppingCart">
+        delete from shopping_cart
+        <where>
+            <if test="dishId!=null">
+                dish_id=#{dishId}
+            </if>
+            <if test="setmealId!=null">
+                setmeal_id=#{setmealId}
+            </if>
+            and user_id=#{userId}
+        </where>
+    </delete>
+<!--    商品-1-->
+    <update id="subShoppingCart">
+        update shopping_cart set number=number-1
+        <where>
+            <if test="dishId!=null">
+                dish_id=#{dishId}
+            </if>
+            <if test="setmealId!=null">
+                setmeal_id=#{setmealId}
+            </if>
+            and user_id=#{userId}
+        </where>
+    </update>
+<!--    清空购物车-->
+    <delete id="cleanShoppingCart">
+        delete from shopping_cart where user_id=#{userId};
+    </delete>
+</mapper>

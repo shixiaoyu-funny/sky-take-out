@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.sky.mapper.WorkspaceMapper">
+    <!--    查询新增用户-->
+    <select id="selectNewUsersCount" resultType="java.util.Map">
+        select count(*) as newUsers
+        from user
+        where create_time between #{startOfDay} and #{endOfDay};
+    </select>
+    <!--    查询订单相关-->
+    <select id="selectOrderRelativity" resultType="java.util.Map">
+        select round(
+                       sum(case when status = 5 then 1 else 0 end) /
+                       nullif(count(case when status not in (6, 7) then 1 end), 0), 2
+               )                                                              as orderCompletionRate,
+               sum(case when status = 5 then amount + pack_amount else 0 end) as turnover,
+               round(
+                       sum(case when status = 5 then amount + pack_amount else 0 end) /
+                       nullif(count(case when status = 5 then 1 end), 0), 2
+               )                                                              as unitPrice,
+               count(case when status not in (6, 7) then 1 end)               as validOrderCount
+        from orders
+        where order_time between #{startOfDay} and #{endOfDay};
+    </select>
+    <!--    查询套餐总览-->
+    <select id="selectSetmealOverview" resultType="java.util.Map">
+        select sum(case when status = 1 then 1 else 0 end) as sold,
+               sum(case when status = 0 then 1 else 0 end) as discontinued
+        from setmeal;
+    </select>
+    <!--    查询菜品总览-->
+    <select id="selectDishOverview" resultType="java.util.Map">
+        select sum(case when status = 1 then 1 else 0 end) as sold,
+               sum(case when status = 0 then 1 else 0 end) as discontinued
+        from dish;
+    </select>
+    <!--    查询订单管理数据-->
+    <select id="selectOverviewOrders" resultType="java.util.Map">
+        select sum(case when status = 2 then 1 else 0 end)  as waitingOrders,
+               sum(case when status = 3 then 1 else 0 end)  as deliveredOrders,
+               sum(case when status = 5 then 1 else 0 end)  as completedOrders,
+               sum(case when status = 6 then 1 else 0 end)  as cancelledOrders,
+               sum(case when status != 0 then 1 else 0 end) as allOrders
+        from orders;
+    </select>
+</mapper>

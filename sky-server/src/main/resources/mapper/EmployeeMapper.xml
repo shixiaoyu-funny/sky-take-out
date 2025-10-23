@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.sky.mapper.EmployeeMapper">
+    <!--    分页查询员工信息-->
+    <select id="pageSelect" resultType="com.sky.entity.Employee">
+        select * from employee e
+        <where>
+            <if test="name!=null and name!=''">
+                name like concat('%',#{name},'%')
+            </if>
+        </where>
+        order by e.update_time desc
+    </select>
+    <!--    新增员工-->
+    <insert id="addEmployee">
+        insert into employee (name, username, password, phone, sex, id_number, status, create_time, update_time,
+                              create_user, update_user)
+        values (#{name}, #{username}, 'e10adc3949ba59abbe56e057f20f883e', #{phone}, #{sex}, #{idNumber}, 1, now(),
+                now(), #{createUser}, #{updateUser});
+    </insert>
+    <!--    修改员工账号状态-->
+    <update id="accountStatus">
+        update employee
+        set status=#{status},
+            update_time=now(),
+            update_user=#{updateUser}
+        where id = #{id};
+    </update>
+    <!--    根据id查询员工-->
+    <select id="selectEmpByID" resultType="com.sky.entity.Employee">
+        select * from employee
+        <where>
+            id=#{id}
+        </where>
+    </select>
+    <!--    修改员工信息-->
+    <update id="updateEmp">
+        update employee
+        <set>
+            <if test="name!=null and name!=''">
+                name=#{name},
+            </if>
+            <if test="username!=null and username!=''">
+                username=#{username},
+            </if>
+            <if test="idNumber!=null and idNumber !=''">
+                id_number=#{idNumber},
+            </if>
+            <if test="phone!=null and phone!=''">
+                phone=#{phone},
+            </if>
+            <if test="sex!=null and sex!=''">
+                sex=#{sex},
+            </if>
+            <if test="updateUser!=null">
+                update_user=#{updateUser},
+            </if>
+            update_time=now()
+        </set>
+        where id=#{id}
+    </update>
+    <!--    修改密码-->
+    <update id="updatePassword">
+        update employee
+        set password=#{newPassword}
+        where id = #{id}
+    </update>
+</mapper>
