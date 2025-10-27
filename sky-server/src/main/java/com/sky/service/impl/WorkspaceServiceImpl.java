@@ -71,6 +71,10 @@ public class WorkspaceServiceImpl implements WorkspaceService {
         return new DishOverViewVO(sold, discontinued);
     }
 
+    /**
+     * 查询订单总览
+     * @return
+     */
     @Override
     public OrderOverViewVO selectOverviewOrders() {
         Map<String,BigDecimal> resMap = workspaceMapper.selectOverviewOrders();
@@ -82,6 +86,12 @@ public class WorkspaceServiceImpl implements WorkspaceService {
         return new OrderOverViewVO(waitingOrders, deliveredOrders, completedOrders, cancelledOrders, allOrders);
     }
 
+    /**
+     * 查询近30日运营数据
+     * @param beginTime
+     * @param endTime
+     * @return
+     */
     @Override
     public BusinessDataVO selectBusinessDateOf30Days(LocalDateTime beginTime, LocalDateTime endTime) {
         //获取相关数据

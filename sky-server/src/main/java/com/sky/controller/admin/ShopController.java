@@ -20,7 +20,6 @@ public class ShopController {
      * @return 返回成功结果
      */
     @PutMapping("/{status}")
-    @ApiOperation("设置店铺营业状态")
     public Result changeStatus(@PathVariable Integer status){
         log.info("设置店铺营业状态:{}",status == 1 ? "营业中" : "打烊中");
         shopService.changeStatus(status);
@@ -32,7 +31,6 @@ public class ShopController {
      * @return
      */
     @GetMapping("/status")
-    @ApiOperation("获取店铺营业状态")
     public Result getStatus(){
         log.info("获取店铺营业状态");
         Integer status=shopService.getStatus();

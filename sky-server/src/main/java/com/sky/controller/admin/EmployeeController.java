@@ -59,42 +59,73 @@ public class EmployeeController {
 
         return Result.success(employeeLoginVO);
     }
-    //分页获取员工信息
+
+    /**
+     * 分页获取员工信息
+     * @param employeePageQueryDTO
+     * @return
+     */
     @GetMapping("/page")
     public Result pageSelect(EmployeePageQueryDTO employeePageQueryDTO){
         log.info("正在分页获取员工信息......");
         PageResult<Employee> employeePageResult = employeeService.pageSelect(employeePageQueryDTO);
         return Result.success(employeePageResult);
     }
-    //新增员工
+
+    /**
+     * 新增员工
+     * @param employeeDTO
+     * @return
+     */
     @PostMapping
     public Result addEmployee(@RequestBody EmployeeDTO employeeDTO){
         log.info("正在新增员工：{}",employeeDTO.getName());
         employeeService.addEmployee(employeeDTO);
         return Result.success();
     }
-    //启用、禁用员工账号
+
+    /**
+     * 启用、禁用员工账号
+     * @param status
+     * @param id
+     * @return
+     */
     @PostMapping("/status/{status}")
     public Result accountStatus(@PathVariable String status,@RequestParam String id ){
         log.info("正在改变员工{}状态",id);
         employeeService.accountStatus(status,id);
         return Result.success();
     }
-    //根据id查询员工
+
+    /**
+     * 根据id查询员工
+     * @param id
+     * @return
+     */
     @GetMapping("/{id}")
     public Result selectEmpByID(@PathVariable String id){
         log.info("根据id查询员工：{}",id);
         Employee employee = employeeService.selectEmpByID(id);
         return Result.success(employee);
     }
-    //编辑员工信息
+
+    /**
+     * 编辑员工信息
+     * @param employeeDTO
+     * @return
+     */
     @PutMapping
     public Result updateEmp(@RequestBody EmployeeDTO employeeDTO){
         log.info("正在修改员工：{}",employeeDTO.getName());
         employeeService.updateEmp(employeeDTO);
         return Result.success();
     }
-    //修改密码
+
+    /**
+     * 修改密码
+     * @param passwordEditDTO
+     * @return
+     */
     @PutMapping("/editPassword")
     public Result updatePassword(@RequestBody PasswordEditDTO passwordEditDTO){
         log.info("员工{}正在修改密码......",passwordEditDTO.getEmpId());

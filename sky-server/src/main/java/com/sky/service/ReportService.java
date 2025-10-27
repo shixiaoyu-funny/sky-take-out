@@ -23,8 +23,18 @@ public interface ReportService {
      */
     UserReportVO userStatistics(DataOverViewQueryDTO queryDTO);
 
+    /**
+     * 营业额统计接口
+     * @param queryDTO
+     * @return
+     */
     TurnoverReportVO turnoverStatistics(DataOverViewQueryDTO queryDTO);
 
+    /**
+     * 订单数据接口
+     * @param queryDTO
+     * @return
+     */
     OrderReportVO ordersStatistics(DataOverViewQueryDTO queryDTO);
 
     /**

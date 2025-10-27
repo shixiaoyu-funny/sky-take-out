@@ -60,6 +60,11 @@ public class EmployeeServiceImpl implements EmployeeService {
         return employee;
     }
 
+    /**
+     * 分页查询员工
+     * @param employeePageQueryDTO
+     * @return
+     */
     @Override
     public PageResult<Employee> pageSelect(EmployeePageQueryDTO employeePageQueryDTO) {
         int pageNum=employeePageQueryDTO.getPage();
@@ -70,11 +75,20 @@ public class EmployeeServiceImpl implements EmployeeService {
         return new PageResult<Employee>(p.getTotal(),p.getResult());
     }
 
+    /**
+     * 新增员工
+     * @param employeeDTO
+     */
     @Override
     public void addEmployee(EmployeeDTO employeeDTO) {
         employeeMapper.addEmployee(employeeDTO);
     }
 
+    /**
+     * 账号状态
+     * @param statusStr
+     * @param idstr
+     */
     @Override
     public void accountStatus(String statusStr, String idstr) {
         int status=Integer.parseInt(statusStr);
@@ -85,17 +99,30 @@ public class EmployeeServiceImpl implements EmployeeService {
         employeeMapper.accountStatus(employee);
     }
 
+    /**
+     * 根据id查询员工信息
+     * @param idStr
+     * @return
+     */
     @Override
     public Employee selectEmpByID(String idStr) {
         int id=Integer.parseInt(idStr);
         return employeeMapper.selectEmpByID(id);
     }
 
+    /**
+     * 修改员工
+     * @param employeeDTO
+     */
     @Override
     public void updateEmp(EmployeeDTO employeeDTO) {
         employeeMapper.updateEmp(employeeDTO);
     }
 
+    /**
+     * 修改密码
+     * @param passwordEditDTO
+     */
     @Override
     public void updatePassword(PasswordEditDTO passwordEditDTO) {
         //旧密码的比对

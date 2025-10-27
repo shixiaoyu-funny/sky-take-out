@@ -27,7 +27,6 @@ public class ReportController {
      * @return
      */
     @GetMapping("/top10")
-    @ApiOperation("查询销量排名top10")
     public Result top10(DataOverViewQueryDTO queryDTO){
         SalesTop10ReportVO salesTop10 = reportService.getSalesTop10(queryDTO);
         return Result.success(salesTop10);
@@ -39,7 +38,6 @@ public class ReportController {
      * @return
      */
     @GetMapping("/userStatistics")
-    @ApiOperation("用户统计")
     public Result userStatistics(DataOverViewQueryDTO queryDTO){
         UserReportVO userReportVO=reportService.userStatistics(queryDTO);
         return Result.success(userReportVO);
@@ -51,7 +49,6 @@ public class ReportController {
      * @return
      */
     @GetMapping("/turnoverStatistics")
-    @ApiOperation("营业额统计")
     public Result turnoverStatistics(DataOverViewQueryDTO queryDTO){
         TurnoverReportVO turnoverStatistics =reportService.turnoverStatistics(queryDTO);
         return Result.success(turnoverStatistics);
@@ -63,7 +60,6 @@ public class ReportController {
      * @return
      */
     @GetMapping("/ordersStatistics")
-    @ApiOperation("订单统计")
     public Result ordersStatistics(DataOverViewQueryDTO queryDTO){
         OrderReportVO orderReportVO=reportService.ordersStatistics(queryDTO);
         return Result.success(orderReportVO);
@@ -75,7 +71,6 @@ public class ReportController {
      * @return
      */
     @GetMapping("export")
-    @ApiOperation("导出报表数据")
     public Result export(HttpServletResponse response){
         reportService.export(response);
         return Result.success();

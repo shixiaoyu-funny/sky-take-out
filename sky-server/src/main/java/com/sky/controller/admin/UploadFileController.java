@@ -15,7 +15,6 @@ import java.io.IOException;
 
 @RestController
 @RequestMapping("/admin/common/upload")
-@Api("文件上传接口")
 @Slf4j
 public class UploadFileController {
     //该oss依赖早已经在配置文件中进行了控制反转（交给了spring容器管理），在这里直接使用即可

@@ -22,7 +22,6 @@ public class WorkspaceController {
      * 查询今日运营数据
      * @return
      */
-    @ApiOperation("查询今日运营数据")
     @GetMapping("/businessData")
     public Result selectBusinessDate(){
         BusinessDataVO businessDataVO= workspaceService.selectBusinessDate();
@@ -33,7 +32,6 @@ public class WorkspaceController {
      * 查询套餐总览
      * @return
      */
-    @ApiOperation("查询套餐总览")
     @GetMapping("/overviewSetmeals")
     public Result selectSetmealOverview(){
         SetmealOverViewVO setmealOverViewVO=workspaceService.selectSetmealOverview();
@@ -44,7 +42,6 @@ public class WorkspaceController {
      * 查询菜品总览
      * @return
      */
-    @ApiOperation("查询菜品总览")
     @GetMapping("/overviewDishes")
     public Result selectDishOverview(){
         DishOverViewVO dishOverViewVO= workspaceService.selectDishOverview();
@@ -55,7 +52,6 @@ public class WorkspaceController {
      * 查询订单管理数据
      * @return
      */
-    @ApiOperation("查询订单管理数据")
     @GetMapping("/overviewOrders")
     public Result overviewOrders(){
         OrderOverViewVO orderOverViewVO=workspaceService.selectOverviewOrders();

@@ -18,7 +18,14 @@ public interface ShoppingCartService {
      */
     List<ShoppingCart> selectShoppingCarts();
 
+    /**
+     * 删除购物车卡片
+     * @param shoppingCartDTO
+     */
     void deleteShoppingCart(ShoppingCartDTO shoppingCartDTO);
 
+    /**
+     * 清空购物车
+     */
     void cleanShoppingCart();
 }

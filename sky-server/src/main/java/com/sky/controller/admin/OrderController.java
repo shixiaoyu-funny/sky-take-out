@@ -15,7 +15,6 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/admin/order")
 @Slf4j
-@Api(value="订单接口")
 public class OrderController {
     @Autowired
     private OrderService orderService;
@@ -26,7 +25,6 @@ public class OrderController {
      * @return
      */
     @PutMapping("/confirm")
-    @ApiOperation("接单")
     public Result acceptOrder(@RequestBody OrdersConfirmDTO ordersConfirmDTO){
         orderService.acceptOrder(ordersConfirmDTO);
         return Result.success();
@@ -37,7 +35,6 @@ public class OrderController {
      * @param rejectionDTO
      * @return
      */
-    @ApiOperation("拒单")
     @PutMapping("/rejection")
     public Result rejectOrder(@RequestBody OrdersRejectionDTO rejectionDTO){
         orderService.rejectOrder(rejectionDTO);
@@ -49,7 +46,6 @@ public class OrderController {
      * @param id
      * @return
      */
-    @ApiOperation("完成订单")
     @PutMapping("/complete/{id}")
     public Result completeOrder(@PathVariable String id){
         orderService.completeOrder(id);
@@ -61,7 +57,6 @@ public class OrderController {
      * @param cancelDTO
      * @return
      */
-    @ApiOperation("取消订单")
     @PutMapping("/cancel")
     public Result cancelOrder(@RequestBody OrdersCancelDTO cancelDTO){
         orderService.cancelOrder(cancelDTO);
@@ -73,7 +68,6 @@ public class OrderController {
      * @param id
      * @return
      */
-    @ApiOperation("查询订单详情")
     @GetMapping("/details/{id}")
     public Result selectOrderDetail(@PathVariable String id){
         Orders orders = orderService.selectOrderDetail(id);
@@ -85,7 +79,6 @@ public class OrderController {
      * @param ordersPageQueryDTO
      * @return
      */
-    @ApiOperation("订单搜索")
     @GetMapping("/conditionSearch")
     public Result pageSelectOrder(OrdersPageQueryDTO ordersPageQueryDTO){
         PageResult<Orders> ordersPageResult = orderService.pageSelectOrder(ordersPageQueryDTO);
@@ -96,13 +89,17 @@ public class OrderController {
      * 各个状态的订单数量统计
      * @return
      */
-    @ApiOperation("各个状态的订单数量统计")
     @GetMapping("/statistics")
     public Result countOrdersOfVariousStatus(){
         OrderStatisticsVO statisticsVO = orderService.countOrdersOfVariousStatus();
         return Result.success(statisticsVO);
     }
-    @ApiOperation("派送订单")
+
+    /**
+     * 派送订单
+     * @param id
+     * @return
+     */
     @PutMapping("/delivery/{id}")
     public Result deliveryOrder(@PathVariable String id){
         orderService.deliveryOrder(id);

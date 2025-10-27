@@ -54,6 +54,10 @@ public interface SetmealMapper {
      */
     void updateSetmeal(SetmealDTO setmealDTO);
 
+    /**
+     * 修改菜品
+     * @param setmealDish
+     */
     void updateDish(SetmealDish setmealDish);
 
     /**

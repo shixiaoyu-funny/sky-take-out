@@ -11,11 +11,20 @@ import org.springframework.stereotype.Service;
 public class ShopServiceImpl implements ShopService {
     @Autowired
     private RedisTemplate redisTemplate;
+
+    /**
+     * 修改店铺营业状态
+     * @param status
+     */
     @Override
     public void changeStatus(Integer status) {
         redisTemplate.opsForValue().set("SHOP_STATUS",status);
     }
 
+    /**
+     * 获取店铺营业状态
+     * @return
+     */
     @Override
     public Integer getStatus() {
         return (Integer) redisTemplate.opsForValue().get("SHOP_STATUS");

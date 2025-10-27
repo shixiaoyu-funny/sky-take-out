@@ -36,5 +36,9 @@ public interface WorkspaceMapper {
      */
     Map<String,BigDecimal> selectDishOverview();
 
+    /**
+     * 查询订单总览
+     * @return
+     */
     Map<String, BigDecimal> selectOverviewOrders();
 }

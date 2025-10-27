@@ -21,18 +21,45 @@ public interface EmployeeMapper {
     @Select("select * from employee where username = #{username}")
     Employee getByUsername(String username);
 
+    /**
+     * 分页查询
+     * @param name
+     * @return
+     */
     List<Employee> pageSelect(String name);
 
+    /**
+     * 新增员工
+     * @param employeeDTO
+     */
     @AutoFill(value= OperationType.INSERT)
     void addEmployee(EmployeeDTO employeeDTO);
 
+    /**
+     * 账号状态
+     * @param employee
+     */
     @AutoFill(value= OperationType.INSERT)
     void accountStatus(Employee employee);
 
+    /**
+     * 根据id查询员工
+     * @param id
+     * @return
+     */
     Employee selectEmpByID(int id);
 
+    /**
+     * 修改员工
+     * @param employeeDTO
+     */
     @AutoFill(value= OperationType.UPDATE)
     void updateEmp(EmployeeDTO employeeDTO);
 
+    /**
+     * 修改密码
+     * @param newPassword
+     * @param id
+     */
     void updatePassword(String newPassword, int id);
 }

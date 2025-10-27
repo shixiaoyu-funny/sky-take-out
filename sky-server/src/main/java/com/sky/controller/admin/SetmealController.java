@@ -19,7 +19,6 @@ import java.util.List;
 @RequestMapping("/admin/setmeal")
 @RestController
 @Slf4j
-@Api(tags="管理端套餐接口")
 public class SetmealController {
     @Autowired
     private SetmealService setmealService;
@@ -29,7 +28,6 @@ public class SetmealController {
      * @param setmealDTO
      * @return
      */
-    @ApiOperation("添加套餐")
     @PostMapping
     public Result addSetmeal(@RequestBody SetmealDTO setmealDTO){
         log.info("添加套餐：{}",setmealDTO.getName());
@@ -42,7 +40,6 @@ public class SetmealController {
      * @param setmealPageQueryDTO
      * @return
      */
-    @ApiOperation("分页查询")
     @GetMapping("/page")
     public Result pageSelect(SetmealPageQueryDTO setmealPageQueryDTO){
         log.info("分页查询，条件：{}-{}-{}",setmealPageQueryDTO.getName(),setmealPageQueryDTO.getCategoryId(),setmealPageQueryDTO.getStatus());
@@ -55,7 +52,6 @@ public class SetmealController {
      * @param id
      * @return
      */
-    @ApiOperation("根据id查询套餐")
     @GetMapping("/{id}")
     public Result selectSetmealById(@PathVariable String id){
         log.info("根据套餐id查询套餐：{}",id);
@@ -68,7 +64,6 @@ public class SetmealController {
      * @param setmealDTO
      * @return
      */
-    @ApiOperation("修改套餐")
     @PutMapping
     public Result updateSetmeal(@RequestBody SetmealDTO setmealDTO){
         log.info("修改套餐：{}",setmealDTO.getName());
@@ -82,7 +77,6 @@ public class SetmealController {
      * @param id
      * @return
      */
-    @ApiOperation("修改套餐售卖状态")
     @PostMapping("/status/{status}")
     public Result updateSetmealStatus(@PathVariable String status,@RequestParam String id){
         log.info("正在修改套餐{}的售卖状态为{}...",id,status);
@@ -95,7 +89,6 @@ public class SetmealController {
      * @param ids
      * @return
      */
-    @ApiOperation("删除套餐")
     @DeleteMapping
     public Result deleteSetmeals(@RequestParam String ids){
         log.info("批量删除套餐：{}",ids);

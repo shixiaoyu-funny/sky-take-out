@@ -26,6 +26,10 @@ public interface WorkspaceService {
      */
     DishOverViewVO selectDishOverview();
 
+    /**
+     * 查看订单总览
+     * @return
+     */
     OrderOverViewVO selectOverviewOrders();
 
     /**

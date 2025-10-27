@@ -16,19 +16,35 @@ import java.util.List;
 public class DishController {
     @Autowired
     private DishService dishService;
-    //新增菜品
+
+    /**
+     * 新增菜品
+     * @param dish
+     * @return
+     */
     @PostMapping
     public Result addDish(@RequestBody DishDTO dish){
         dishService.addDish(dish);
         return Result.success();
     }
-    //分页查询菜品
+
+    /**
+     * 分页查询菜品
+     * @param dishPageQueryDTO
+     * @return
+     */
     @GetMapping("/page")
     public Result getDishes(DishPageQueryDTO dishPageQueryDTO){
         PageResult<Dish> dishes = dishService.getDishes(dishPageQueryDTO);
         return Result.success(dishes);
     }
-    //菜品售卖状态
+
+    /**
+     * 菜品售卖状态
+     * @param id
+     * @param status
+     * @return
+     */
     @PostMapping("/status/{status}")
     public Result updateStatus(@RequestParam String id,@PathVariable String status){
         Dish dish=new Dish();
@@ -37,7 +53,12 @@ public class DishController {
         dishService.updateStatus(dish);
         return Result.success();
     }
-    //批量删除菜品
+
+    /**
+     * 批量删除菜品
+     * @param ids
+     * @return
+     */
     @DeleteMapping
     public Result deleteDishes(@RequestParam String ids){
         //处理数组
@@ -46,19 +67,33 @@ public class DishController {
         return Result.success();
     }
 
-    //根据id查询菜品
+    /**
+     * 根据id查询菜品
+     * @param id
+     * @return
+     */
     @GetMapping("/{id}")
     public Result selectDishById(@PathVariable String id){
         Dish dish = dishService.selectDishById(id);
         return Result.success(dish);
     }
-    //根据分类查询菜品
+
+    /**
+     * 根据分类查询菜品
+     * @param categoryId
+     * @return
+     */
     @GetMapping("/list")
     public Result selectDishByCategory(@RequestParam String categoryId){
         List<Dish> dishs = dishService.selectDishByCategory(categoryId);
         return Result.success(dishs);
     }
-    //修改菜品
+
+    /**
+     * 修改菜品
+     * @param dishDTO
+     * @return
+     */
     @PutMapping
     public Result updateDish(@RequestBody DishDTO dishDTO){
         dishService.updateDish(dishDTO);

@@ -363,6 +363,10 @@ public class OrderServiceImpl implements OrderService {
 
     }
 
+    /**
+     * 派送订单
+     * @param id
+     */
     @Override
     public void deliveryOrder(String id) {
         orderMapper.deliveryOrder(Long.parseLong(id));
