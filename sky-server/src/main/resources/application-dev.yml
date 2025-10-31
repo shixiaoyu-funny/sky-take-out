@@ -1,18 +1,18 @@
 sky:
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    host: 127.0.0.1
-    port: 3306
+    host: mysql2
+    port: 3307
     database: sky_take_out
     username: root
-    password: 159357
+    password: 159357qazwsx
   aliyun:
     oss:
       endpoint: oss-cn-beijing.aliyuncs.com
       bucketName: shixiaoyu-funny
       region: cn-beijing
   redis:
-    host: localhost
+    host: redis1
     port: 6379
     password: 159357qazwsx
     database: 0

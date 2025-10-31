@@ -1,0 +1,26 @@
+sky:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    host: 127.0.0.1
+    port: 3306
+    database: sky_take_out
+    username: root
+    password: 159357
+  aliyun:
+    oss:
+      endpoint: oss-cn-beijing.aliyuncs.com
+      bucketName: shixiaoyu-funny
+      region: cn-beijing
+  redis:
+    host: 127.0.0.1
+    port: 6379
+    password: 159357qazwsx
+    database: 0
+  wechat:
+    appid: wx0b34835666e3a233
+    secret: c1ffa430819542bd5675cb9f6f52b553
+    mchid: 1561414331
+    mchSerialNo: 4B3B3DC35414AD50B1B755BAF8DE9CC7CF407606
+    apiV3Key: CZBK51236435wxpay435434323FFDuv3
+    notifyUrl: https://xxxxxxxx.xxx.cpolar.top/notify/paySuccess
+    refundNotifyUrl: https://xxxxxxxx.xxx.cpolar.top/notify/refundSuccess
