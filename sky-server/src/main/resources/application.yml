@@ -3,7 +3,7 @@ server:
 
 spring:
   profiles:
-    active: dev
+    active: local
   redis:
     host: ${sky.redis.host}
     port: ${sky.redis.port}
