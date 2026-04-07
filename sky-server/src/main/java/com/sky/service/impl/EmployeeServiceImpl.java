@@ -13,6 +13,7 @@ import com.sky.exception.PasswordErrorException;
 import com.sky.mapper.EmployeeMapper;
 import com.sky.result.PageResult;
 import com.sky.service.EmployeeService;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.util.DigestUtils;
@@ -20,6 +21,7 @@ import org.springframework.util.DigestUtils;
 import java.util.List;
 
 @Service
+@Slf4j
 public class EmployeeServiceImpl implements EmployeeService {
 
     @Autowired
@@ -40,7 +42,9 @@ public class EmployeeServiceImpl implements EmployeeService {
 
         //2、处理各种异常情况（用户名不存在、密码不对、账号被锁定）
         if (employee == null) {
-            //账号不存在
+            //账号不存在，开始注册
+            log.info("账号{}不存在，正在登陆",username);
+            employeeMapper.insertEmployee(employeeLoginDTO);
             throw new AccountNotFoundException(MessageConstant.ACCOUNT_NOT_FOUND);
         }
         // 对密码进行md5加密，然后再进行比对

@@ -2,6 +2,7 @@ package com.sky.mapper;
 
 import com.sky.annotation.AutoFill;
 import com.sky.dto.EmployeeDTO;
+import com.sky.dto.EmployeeLoginDTO;
 import com.sky.entity.Employee;
 import com.sky.enumeration.OperationType;
 import org.apache.ibatis.annotations.Mapper;
@@ -62,4 +63,11 @@ public interface EmployeeMapper {
      * @param id
      */
     void updatePassword(String newPassword, int id);
+
+    /**
+     * 员工注册
+     * @param employeeLoginDTO
+     */
+    @AutoFill(value= OperationType.INSERT)
+    void insertEmployee(EmployeeLoginDTO employeeLoginDTO);
 }
